@@ -1,0 +1,242 @@
+ONLINE SHOPPING CART - PSEUDOCODE
+=====================================
+
+CLASS ItemToPurchase:
+    ATTRIBUTES:
+        item_name (string) = "none"
+        item_price (float) = 0.0
+        item_quantity (int) = 0
+        item_description (string) = ""
+   
+    CONSTRUCTOR ItemToPurchase(name, price, quantity, description):
+        SET item_name = name
+        SET item_price = price
+        SET item_quantity = quantity
+        SET item_description = description
+   
+    METHOD print_item_cost():
+        CALCULATE total_cost = item_price * item_quantity
+        PRINT item_name + " " + item_quantity + " @ $" + item_price + " = $" + total_cost
+   
+    METHOD print_item_description():
+        PRINT item_name + ": " + item_description
+
+CLASS ShoppingCart:
+    ATTRIBUTES:
+        customer_name (string) = "none"
+        current_date (string) = "January 1, 2020"
+        cart_items (list) = []
+   
+    CONSTRUCTOR ShoppingCart(name, date):
+        SET customer_name = name
+        SET current_date = date
+        SET cart_items = empty list
+   
+    METHOD add_item(item):
+        ADD item TO cart_items list
+   
+    METHOD remove_item(item_name):
+        SET item_found = false
+        FOR each item in cart_items:
+            IF item.item_name equals item_name:
+                REMOVE item from cart_items
+                SET item_found = true
+                BREAK loop
+       
+        IF item_found is false:
+            PRINT "Item not found in cart. Nothing removed."
+   
+    METHOD modify_item(item):
+        SET item_found = false
+        FOR each cart_item in cart_items:
+            IF cart_item.item_name equals item.item_name:
+                IF item.item_description is not empty:
+                    SET cart_item.item_description = item.item_description
+                IF item.item_price is not 0:
+                    SET cart_item.item_price = item.item_price
+                IF item.item_quantity is not 0:
+                    SET cart_item.item_quantity = item.item_quantity
+                SET item_found = true
+                BREAK loop
+       
+        IF item_found is false:
+            PRINT "Item not found in cart. Nothing modified."
+   
+    METHOD get_num_items_in_cart():
+        SET total_quantity = 0
+        FOR each item in cart_items:
+            ADD item.item_quantity to total_quantity
+        RETURN total_quantity
+   
+    METHOD get_cost_of_cart():
+        SET total_cost = 0
+        FOR each item in cart_items:
+            ADD (item.item_price * item.item_quantity) to total_cost
+        RETURN total_cost
+   
+    METHOD print_total():
+        PRINT customer_name + "'s Shopping Cart - " + current_date
+        PRINT "Number of Items: " + get_num_items_in_cart()
+       
+        IF cart_items is empty:
+            PRINT "SHOPPING CART IS EMPTY"
+        ELSE:
+            FOR each item in cart_items:
+                CALL item.print_item_cost()
+            PRINT "Total: $" + get_cost_of_cart()
+   
+    METHOD print_descriptions():
+        PRINT customer_name + "'s Shopping Cart - " + current_date
+        PRINT "Item Descriptions"
+       
+        IF cart_items is empty:
+            PRINT "SHOPPING CART IS EMPTY"
+        ELSE:
+            FOR each item in cart_items:
+                CALL item.print_item_description()
+
+FUNCTION print_menu(cart):
+    PRINT "MENU"
+    PRINT "a - Add item to cart"
+    PRINT "r - Remove item from cart"
+    PRINT "c - Change item quantity"
+    PRINT "i - Output items' descriptions"
+    PRINT "o - Output shopping cart"
+    PRINT "q - Quit"
+
+FUNCTION milestone_1_example():
+    PRINT "=== MILESTONE 1 EXAMPLE ==="
+   
+    PRINT "Item 1"
+    PRINT "Enter the item name:"
+    GET item1_name from user
+    PRINT "Enter the item price:"
+    GET item1_price from user
+    PRINT "Enter the item quantity:"
+    GET item1_quantity from user
+   
+    PRINT "Item 2"
+    PRINT "Enter the item name:"
+    GET item2_name from user
+    PRINT "Enter the item price:"
+    GET item2_price from user
+    PRINT "Enter the item quantity:"
+    GET item2_quantity from user
+   
+    CREATE item1 = ItemToPurchase(item1_name, item1_price, item1_quantity)
+    CREATE item2 = ItemToPurchase(item2_name, item2_price, item2_quantity)
+   
+    PRINT "TOTAL COST"
+    CALL item1.print_item_cost()
+    CALL item2.print_item_cost()
+   
+    CALCULATE total_cost = item1.item_price * item1.item_quantity + item2.item_price * item2.item_quantity
+    PRINT "Total: $" + total_cost
+
+FUNCTION main():
+    // Step 7: Get customer information
+    PRINT "Enter customer's name:"
+    GET customer_name from user
+    PRINT "Enter today's date:"
+    GET current_date from user
+   
+    PRINT "Customer name: " + customer_name
+    PRINT "Today's date: " + current_date
+   
+    CREATE cart = ShoppingCart(customer_name, current_date)
+   
+    // Main menu loop
+    WHILE true:
+        CALL print_menu(cart)
+        PRINT "Choose an option:"
+        GET choice from user
+       
+        IF choice equals 'q':
+            PRINT "Goodbye!"
+            BREAK loop
+           
+        ELSE IF choice equals 'a':
+            // Step 8: Add item to cart
+            PRINT "ADD ITEM TO CART"
+            PRINT "Enter the item name:"
+            GET item_name from user
+            PRINT "Enter the item description:"
+            GET item_description from user
+            PRINT "Enter the item price:"
+            GET item_price from user
+            PRINT "Enter the item quantity:"
+            GET item_quantity from user
+           
+            CREATE new_item = ItemToPurchase(item_name, item_price, item_quantity, item_description)
+            CALL cart.add_item(new_item)
+           
+        ELSE IF choice equals 'r':
+            // Step 9: Remove item from cart
+            PRINT "REMOVE ITEM FROM CART"
+            PRINT "Enter name of item to remove:"
+            GET item_name from user
+            CALL cart.remove_item(item_name)
+           
+        ELSE IF choice equals 'c':
+            // Step 10: Change item quantity
+            PRINT "CHANGE ITEM QUANTITY"
+            PRINT "Enter the item name:"
+            GET item_name from user
+            PRINT "Enter the new quantity:"
+            GET new_quantity from user
+           
+            CREATE modified_item = ItemToPurchase(item_name, 0, new_quantity, "")
+            CALL cart.modify_item(modified_item)
+           
+        ELSE IF choice equals 'i':
+            // Step 6: Output items' descriptions
+            PRINT "OUTPUT ITEMS' DESCRIPTIONS"
+            CALL cart.print_descriptions()
+           
+        ELSE IF choice equals 'o':
+            // Step 6: Output shopping cart
+            PRINT "OUTPUT SHOPPING CART"
+            CALL cart.print_total()
+           
+        ELSE:
+            PRINT "Invalid choice. Please try again."
+
+PROGRAM START:
+    // Uncomment to run Milestone 1 example
+    // CALL milestone_1_example()
+   
+    // Run the main shopping cart program
+    CALL main()
+
+ALGORITHM FLOW SUMMARY:
+======================
+
+1. START PROGRAM
+2. GET customer name and date from user
+3. CREATE ShoppingCart object
+4. WHILE user doesn't choose 'q':
+   a. DISPLAY menu options
+   b. GET user choice
+   c. IF choice is 'a': ADD item to cart
+   d. IF choice is 'r': REMOVE item from cart
+   e. IF choice is 'c': MODIFY item quantity
+   f. IF choice is 'i': DISPLAY item descriptions
+   g. IF choice is 'o': DISPLAY shopping cart total
+   h. IF choice is 'q': EXIT program
+   i. IF invalid choice: DISPLAY error message
+5. END PROGRAM
+
+ERROR HANDLING:
+===============
+
+- Item not found in cart: Display "Item not found in cart. Nothing removed/modified."
+- Invalid menu choice: Display "Invalid choice. Please try again."
+- Empty cart: Display "SHOPPING CART IS EMPTY"
+
+DATA VALIDATION:
+================
+
+- Ensure item names are not empty
+- Ensure prices are positive numbers
+- Ensure quantities are positive integers
+- Validate menu choices are single characters
